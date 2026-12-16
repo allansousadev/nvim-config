@@ -1,0 +1,7 @@
+# Estado local / caches
+*.swp
+*.tmp
+.DS_Store
+.luarc.json
+.neoconf.json
+spell/*.spl
