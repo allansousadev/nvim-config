@@ -83,7 +83,7 @@ seguindo o README.md dele:
     ├── config
     │   ├── lazy.lua         # setup do lazy.nvim + LazyVim
     │   ├── options.lua      # opções do editor
-    │   └── keymaps.lua      # atalhos + paste reindentado
+    │   └── keymaps.lua      # atalhos, paste reindentado e quebra em colunas
     └── plugins
         ├── vscode.lua       # tema vscode.nvim
         ├── yanky.lua        # p/P colam reindentando
@@ -103,10 +103,18 @@ seguindo o README.md dele:
 ## Personalizações
 
 - **Colar com indentação correta**: `p`/`P` no modo normal reindentam o texto colado conforme o
-  destino (yanky `PutAfterFilter`). Colar pelo terminal (`Ctrl+Shift+V`) com várias linhas também
-  reindenta o bloco. No modo visual, `p`/`P` mantêm o comportamento padrão.
+  destino (yanky `PutAfterFilter`). Colar pelo terminal (`Ctrl+Shift+V`) com várias linhas de código
+  também reindenta. Em linguagens sensíveis à indentação (`python`, `yaml`, `make`, `haskell` —
+  `vim.g.indent_sensitive_ft`) cola sem reindentar. No modo visual, `p`/`P` mantêm o padrão.
+- **Colar texto corrido quebrando em colunas**: ao colar pelo terminal um texto com linhas longas
+  de prosa (8+ palavras, sem símbolos de código), cada linha é quebrada por palavras na largura
+  `textwidth` do buffer, ou `vim.g.wrap_width` (100). Linhas separadas não são juntadas.
+- **Quebrar manualmente**: `<leader>cw` quebra em colunas o último texto colado (normal) ou a
+  seleção (visual).
+- **Quebra visual**: `wrap` + `linebreak` + `breakindent` — linhas longas aparecem quebradas na tela
+  sem alterar o arquivo.
 - **Histórico de yank**: `<leader>p`.
-- **Opções**: números relativos, `scrolloff=8`, guia na coluna 100, sem quebra de linha.
+- **Opções**: números relativos, `scrolloff=8`, guia na coluna 100.
 - **Tema**: `vscode.nvim` (tokyonight/catppuccin desativados).
 
 ## Atalhos próprios
@@ -116,6 +124,7 @@ seguindo o README.md dele:
 | `<C-s>` | Salvar (normal/insert) |
 | `<C-p>` | Buscar arquivos |
 | `<C-b>` | Alternar explorer |
+| `<leader>cw` | Quebrar em colunas (último paste / seleção) |
 
 Demais atalhos: padrão do LazyVim (`<leader>` = espaço; `<leader>?` mostra os mapeamentos do buffer).
 
