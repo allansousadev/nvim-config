@@ -15,7 +15,7 @@ TypeScript/React/Next.js, NestJS + Prisma, PHP/Laravel, Vue, Java, Docker, YAML/
 | `lazygit` | opcional, `<leader>gg` |
 | Node.js (LTS) + npm | LSPs e formatters em JS (vtsls, prettier, eslint, tailwind...) |
 | Python 3 + pip | sqlfluff, ansible-lint |
-| Java (JDK 21+) | jdtls / lang.java |
+| Java (JDK 21+) + `jdtls` | lang.java; `jdtls` instalado pelo sistema (`brew install jdtls`), não pelo Mason |
 | PHP + Composer | phpactor, php-cs-fixer |
 | Clipboard | Wayland: `wl-clipboard`; X11: `xclip` ou `xsel`; macOS: nativo |
 | Nerd Font | ícones (ex.: JetBrainsMono Nerd Font) no terminal |
@@ -87,6 +87,7 @@ seguindo o README.md dele:
     └── plugins
         ├── vscode.lua       # tema vscode.nvim
         ├── yanky.lua        # p/P colam reindentando
+        ├── java.lua         # jdtls do sistema (não Mason)
         └── disabled.lua     # temas padrão desativados
 ```
 
@@ -130,5 +131,7 @@ Demais atalhos: padrão do LazyVim (`<leader>` = espaço; `<leader>?` mostra os 
 
 ## Problemas conhecidos
 
-- **jdtls**: o Mason pode falhar ao baixar o snapshot do Eclipse (`wget` exit code 8 / 404)
-  quando o registry aponta para um build removido. Rode `:MasonUpdate` e depois `:MasonInstall jdtls`.
+- **`mason-lspconfig.nvim failed to install jdtls`**: o pacote `jdtls` do Mason baixa snapshots do
+  Eclipse que são removidos do servidor (`wget` exit code 8 / 404). Por isso `lua/plugins/java.lua`
+  usa o `jdtls` do sistema (`mason = false`). Instale com `brew install jdtls` e confira
+  `which jdtls`. Sem o pacote do Mason não há `lombok.jar`; o javaagent é omitido.
